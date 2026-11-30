@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowUpRight, FileText } from 'lucide-react'
 import { Navbar } from '@/components/site/navbar'
 import { Footer } from '@/components/site/footer'
 
+export const refundProcessingTime = '1–1.5 years'
 const sections = [
   {
     title: 'Service delivery and external dependencies',
@@ -17,7 +18,7 @@ const sections = [
     title: 'Refund policy',
     paragraphs: [
       'Only the Appoint Funnels service fee can be refunded, and only where a refund has been agreed. Ad budgets, the tool stack, software subscriptions, and any other third-party costs are 0% refundable, because that money is paid to the tool providers and is not kept by Appoint Funnels.',
-      'Approved refunds can take up to 1 to 2 months to be processed. This is because costs already spent on the project have to be recovered before a refund can be paid out.',
+      `Approved refunds can take ${refundProcessingTime} to be processed. This is because costs already spent on the project have to be recovered before a refund can be paid out.`,
     ],
   },
   {
@@ -99,7 +100,7 @@ function TermsPage() {
             <ul className="mt-4 flex flex-col gap-3 text-sm leading-6 text-muted-foreground">
               <li>Third-party delays can extend delivery dates.</li>
               <li>Only the service fee is refundable — ad budget and tools are 0%.</li>
-              <li>Refunds can take 1–2 months to process.</li>
+              <li>Refunds can take {refundProcessingTime} to process.</li>
               <li>Signing the contract includes our Privacy Policy.</li>
               <li>Platform rule changes do not cancel the contract.</li>
               <li>Early cancellation includes a 30% contract fee.</li>
