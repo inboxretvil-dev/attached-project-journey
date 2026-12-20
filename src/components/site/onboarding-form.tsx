@@ -1,5 +1,9 @@
 import { useState } from 'react'
+import { useMutation } from '@tanstack/react-query'
+import { useServerFn } from '@tanstack/react-start'
 import { ArrowUpRight, CheckCircle2 } from 'lucide-react'
+import { submitOnboarding } from '@/lib/onboarding.functions'
+import { onboardingSubmissionSchema, type OnboardingKind } from '@/lib/onboarding-submission'
 
 export type Field = {
   name: string
@@ -21,13 +25,31 @@ export function OnboardingForm({
   title,
   intro,
   groups,
+  formType,
 }: {
   eyebrow: string
   title: string
   intro: string
   groups: FieldGroup[]
+  formType: OnboardingKind
 }) {
   const [submitted, setSubmitted] = useState(false)
+  const [submissionFailed, setSubmissionFailed] = useState(false)
+  const submitOnboardingFn = useServerFn(submitOnboarding)
+  const submission = useMutation({
+    mutationFn: submitOnboardingFn,
+    onSuccess: (result) => {
+      if (!result.success) {
+        setSubmissionFailed(true)
+        return
+      }
+
+      setSubmissionFailed(false)
+      setSubmitted(true)
+      window.scrollTo({ top: 0, behavior: 'smooth' })
+    },
+    onError: () => setSubmissionFailed(true),
+  })
 
   return (
     <section className="mx-auto max-w-4xl px-4 py-16 sm:py-20">
@@ -47,8 +69,12 @@ export function OnboardingForm({
         <form
           onSubmit={(e) => {
             e.preventDefault()
-            setSubmitted(true)
-            window.scrollTo({ top: 0, behavior: 'smooth' })
+            setSubmissionFailed(false)
+            const answers = Object.fromEntries(
+              Array.from(new FormData(e.currentTarget).entries(), ([name, value]) => [name, String(value)]),
+            )
+            const payload = onboardingSubmissionSchema.parse({ formType, answers })
+            submission.mutate({ data: payload })
           }}
           className="mt-12 flex flex-col gap-8"
         >
@@ -94,11 +120,18 @@ export function OnboardingForm({
               </div>
             </fieldset>
           ))}
+          {submissionFailed && (
+            <p role="alert" className="text-sm font-medium text-destructive">
+              We couldn&apos;t save your details. Please try again.
+            </p>
+          )}
           <button
             type="submit"
+            disabled={submission.isPending}
+            aria-busy={submission.isPending}
             className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 py-4 text-sm font-semibold uppercase tracking-wide text-primary-foreground transition-opacity hover:opacity-90"
           >
-            Submit onboarding
+            {submission.isPending ? 'Sending...' : 'Submit onboarding'}
             <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
           </button>
         </form>

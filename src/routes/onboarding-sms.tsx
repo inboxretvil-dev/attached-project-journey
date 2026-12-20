@@ -39,7 +39,7 @@ export const Route = createFileRoute('/onboarding-sms')({
   }),
   component: () => (
     <ContentPage title="Cold SMS Onboarding">
-      <OnboardingForm eyebrow="Cold SMS" title="Cold SMS Onboarding" intro="Fill this in so we can build and launch your cold SMS system." groups={groups} />
+      <OnboardingForm eyebrow="Cold SMS" title="Cold SMS Onboarding" intro="Fill this in so we can build and launch your cold SMS system." groups={groups} formType="sms" />
     </ContentPage>
   ),
 })

@@ -39,7 +39,7 @@ export const Route = createFileRoute('/onboarding-email')({
   }),
   component: () => (
     <ContentPage title="Cold Email Onboarding">
-      <OnboardingForm eyebrow="Cold Email" title="Cold Email Onboarding" intro="Fill this in so we can set up your domains, inboxes and cold email campaigns." groups={groups} />
+      <OnboardingForm eyebrow="Cold Email" title="Cold Email Onboarding" intro="Fill this in so we can set up your domains, inboxes and cold email campaigns." groups={groups} formType="email" />
     </ContentPage>
   ),
 })
