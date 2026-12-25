@@ -1,5 +1,4 @@
 import { createFileRoute } from '@tanstack/react-router'
-import { Image } from '@/components/site/image'
 import { ArrowUpRight } from 'lucide-react'
 import { Navbar } from '@/components/site/navbar'
 import { Footer } from '@/components/site/footer'
@@ -12,22 +11,7 @@ function AboutPage() {
       <main className="min-h-screen bg-background pt-28">
         <section className="relative overflow-hidden px-5 pb-24 pt-12 sm:px-8 lg:pb-32 lg:pt-20">
           <div className="pointer-events-none absolute inset-0 opacity-40 [background-image:radial-gradient(var(--border)_0.8px,transparent_0.8px)] [background-size:22px_22px]" />
-          <div className="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[360px_1fr] lg:gap-20">
-            <div className="overflow-hidden rounded-3xl border border-border bg-secondary shadow-[0_24px_70px_-35px_rgba(0,0,0,0.55)]">
-              <div className="relative aspect-square overflow-hidden bg-[#c2bfc0]">
-                <Image
-                  src="/images/ziauddin-shah.png"
-                  alt="Ziauddin Shah, Founder and CEO of Appoint Funnels"
-                  fill
-                  priority
-                  className="object-cover"
-                />
-              </div>
-              <div className="bg-foreground px-6 py-5 text-center text-sm font-semibold uppercase tracking-[0.18em] text-background">
-                Founder &amp; CEO
-              </div>
-            </div>
-
+          <div className="relative mx-auto max-w-4xl">
             <div className="max-w-3xl">
               <p className="font-mono text-xs uppercase tracking-[0.24em] text-brand">About Appoint Funnels</p>
               <h1 className="mt-5 max-w-2xl font-heading text-5xl font-bold tracking-tight text-foreground sm:text-6xl lg:text-7xl">
